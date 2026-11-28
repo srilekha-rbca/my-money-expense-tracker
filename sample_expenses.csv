@@ -1,0 +1,8 @@
+date,description,amount,category,method
+2026-11-02,Swiggy dinner,250,Food,UPI
+2026-11-03,Bus ticket,40,Travel,Cash
+2026-11-05,Notebook,60,Education,Cash
+2026-11-08,Movie,200,Entertainment,UPI
+2026-11-10,Mobile recharge,299,Bills,UPI
+2026-11-12,Pharmacy medicine,120,,Cash
+2026-11-15,Canteen lunch,80,Food,Cash

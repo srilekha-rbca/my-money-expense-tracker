@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Money – AI Personal Finance Explainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#faf7fb;color:#2a2338}
+.hero{background:linear-gradient(135deg,#e9e2f7,#fbe3ea);padding:72px 24px;text-align:center}
+.hero h1{font-size:42px;margin:0 0 12px;color:#46318a}.hero p{max-width:560px;margin:0 auto 26px;font-size:18px;color:#5b5370;line-height:1.5}
+.btn{display:inline-block;background:#6b4fb3;color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:14px}
+.grid{max-width:900px;margin:-30px auto 40px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 2px 10px rgba(107,79,179,.1)}.card h3{margin:0 0 6px;color:#6b4fb3}.card p{margin:0;color:#7b7289;font-size:14px;line-height:1.5}
+footer{text-align:center;color:#7b7289;font-size:13px;padding:0 0 30px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
+</style></head><body>
+<div class="hero"><h1>My Money</h1><p>Know where your pocket money goes. Track daily expenses, set budgets, and get a simple spending report you can understand.</p><a class="btn" href="/">Open dashboard</a></div>
+<div class="grid">
+<div class="card"><h3>Track expenses</h3><p>Add, edit and delete daily expenses. Import a CSV or download your own.</p></div>
+<div class="card"><h3>Budgets and goals</h3><p>Set a limit for each category and a savings goal. Get a warning before you overspend.</p></div>
+<div class="card"><h3>Understand your money</h3><p>Charts and an easy report show your biggest category and ideas to save.</p></div>
+</div>
+<footer>Built with Flask, SQLite, Pandas and Chart.js</footer></body></html>
