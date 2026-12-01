@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Money</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav id="nav">
+  <div class="brand">My Money</div>
+  <button data-page="dashboard" class="on">Dashboard</button>
+  <button data-page="add">Add expense</button>
+  <button data-page="history">History</button>
+  <button data-page="analytics">Analytics</button>
+  <button data-page="report">AI report</button>
+  <button data-page="import">Import CSV</button>
+  <button data-page="budgets">Budgets</button>
+  <button data-page="goal">Savings goal</button>
+  <button data-page="settings">Settings</button>
+</nav>
+<main>
+  <div id="toast" role="status"></div>
+
+  <section id="dashboard" class="page on">
+    <h1>Spending overview</h1>
+    <div class="grid">
+      <div class="card"><span class="lbl">Pocket money</span><strong id="pocket">₹0</strong></div>
+      <div class="card"><span class="lbl">Spent this month</span><strong id="spent">₹0</strong></div>
+      <div class="card"><span class="lbl">Remaining balance</span><strong id="remaining" class="accent">₹0</strong></div>
+      <div class="card"><span class="lbl">Spent today</span><strong id="today">₹0</strong></div>
+    </div>
+    <div class="card">
+      <div class="row wrap"><div style="flex:1;min-width:200px"><div class="bar"><i id="usedBar"></i></div><small id="usedText"></small></div>
+      <input id="pocketInput" type="number" min="0" step="0.01" placeholder="Pocket money, e.g. 5000" style="max-width:200px"><button class="btn" id="pocketBtn">Save</button></div>
+    </div>
+    <div class="two">
+      <div class="card"><h2>Spending by category</h2><div class="cv small"><canvas id="catChart"></canvas></div><div id="cats"></div></div>
+      <div class="card"><h2>Daily spending</h2><div class="cv"><canvas id="dayChart"></canvas></div></div>
+    </div>
+    <div class="two">
+      <div class="card"><h2>Recent expenses</h2><div id="recent"></div></div>
+      <div class="card"><h2>Insights</h2><div id="insights"></div></div>
+    </div>
+  </section>
+
+  <section id="add" class="page">
+    <h1 id="formTitle">Add expense</h1>
+    <form id="form" class="card" novalidate>
+      <input type="hidden" id="eid">
+      <label>Expense name<input id="name" maxlength="80" placeholder="Lunch at canteen"></label>
+      <label>Amount (₹)<input id="amount" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Category<select id="category"></select></label>
+      <label>Date<input id="date" type="date"></label>
+      <label>Payment method<select id="method"></select></label>
+      <label>Notes (optional)<input id="notes" maxlength="200"></label>
+      <div class="row"><button class="btn" type="submit" id="saveBtn">Add expense</button><button type="button" class="ghost" id="cancelBtn" hidden>Cancel edit</button></div>
+    </form>
+  </section>
+
+  <section id="history" class="page">
+    <h1>History</h1>
+    <div class="card row wrap">
+      <select id="fCat"><option value="">All categories</option></select>
+      <label class="inl">From<input type="date" id="fStart"></label>
+      <label class="inl">To<input type="date" id="fEnd"></label>
+      <button class="ghost" id="fClear">Clear</button>
+      <a class="ghost" id="fExport" href="/export.csv">Download CSV</a>
+    </div>
+    <div class="card tw"><table>
+      <thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Method</th><th class="r">Amount</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table><p id="empty" hidden>No expenses yet. Add your first one from "Add expense".</p></div>
+  </section>
+  <section id="analytics" class="page">
+    <h1>Analytics</h1>
+    <div class="card"><h2>Monthly spending</h2><div class="cv"><canvas id="monthChart"></canvas></div><p id="monthNote" class="lbl"></p></div>
+  </section>
+
+  <section id="report" class="page">
+    <h1>AI spending report</h1>
+    <div class="card"><button class="btn" id="reportBtn">Generate report</button>
+      <div id="reportBox"></div><small id="reportSrc" class="lbl"></small></div>
+  </section>
+
+  <section id="import" class="page">
+    <h1>Import CSV</h1>
+    <div class="card">
+      <p>Your file needs these columns: <b>date, description, amount</b>. Optional: category, method.</p>
+      <p><a href="/export.csv">Download my expenses as CSV</a> &nbsp;|&nbsp; <a href="/sample.csv">Download sample CSV</a></p>
+      <input type="file" id="csvFile" accept=".csv"><br>
+      <button class="btn" id="csvBtn">Upload and import</button>
+      <p id="csvResult"></p>
+    </div>
+  </section>
+  <section id="budgets" class="page">
+    <h1>Category budgets</h1>
+    <div class="card"><p class="lbl">Set a monthly limit for each category. Use 0 for no limit.</p><div id="budgetRows"></div></div>
+  </section>
+
+  <section id="goal" class="page">
+    <h1>Savings goal</h1>
+    <div class="card">
+      <div class="row wrap"><input id="goalInput" type="number" min="0" step="0.01" placeholder="Goal, e.g. 2000" style="max-width:220px"><button class="btn" id="goalBtn">Save goal</button></div>
+      <div class="bar" style="height:14px;margin-top:18px"><i id="goalBar"></i></div>
+      <p id="goalText"></p>
+      <small class="lbl">Saved = pocket money left after this month's spending.</small>
+    </div>
+  </section>
+
+  <section id="settings" class="page">
+    <h1>Settings</h1>
+    <div class="card"><h2>Monthly pocket money</h2>
+      <div class="row"><input id="setPocket" type="number" min="0" step="0.01"><button class="btn" id="setPocketBtn">Save</button></div></div>
+    <div class="card"><h2>Reset all data</h2><p class="lbl">Deletes every expense, budget and goal. This cannot be undone.</p>
+      <button class="btn danger" id="resetBtn">Reset everything</button></div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
