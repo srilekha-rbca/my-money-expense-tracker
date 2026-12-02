@@ -64,13 +64,9 @@ Alternatively, double-click "run.bat" to start the application.
 
 Access the Application
 
-Main Application:
+Application:
 
-http://10.220.109.19:5000
-
-Welcome Page:
-
-http://10.220.109.19:5000/welcome
+https://my-money-expense-tracker-9.onrender.com
 
 Optional: Claude AI Spending Report
 
