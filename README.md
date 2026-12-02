@@ -66,11 +66,11 @@ Access the Application
 
 Main Application:
 
-http://127.0.0.1:5000
+http://10.220.109.19:5000
 
 Welcome Page:
 
-http://127.0.0.1:5000/welcome
+http://10.220.109.19:5000/welcome
 
 Optional: Claude AI Spending Report
 
